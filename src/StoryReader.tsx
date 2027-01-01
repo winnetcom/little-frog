@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { PAGES, type StoryPage } from "./book";
+import { AUTHOR_CREDIT, PAGES, type StoryPage } from "./book";
 
 const STORY_START = 0;
 const FADE_MS = 1000;
@@ -284,6 +284,27 @@ export function StoryReader() {
   }, [goTo, index, isFirstStory, started]);
 
   useEffect(() => {
+    const root = document.documentElement;
+    const syncViewport = () => {
+      const vv = window.visualViewport;
+      const height = vv?.height ?? window.innerHeight;
+      root.style.setProperty("--app-height", `${Math.round(height)}px`);
+      if (document.body) {
+        document.body.style.height = `${Math.round(height)}px`;
+      }
+    };
+    syncViewport();
+    window.visualViewport?.addEventListener("resize", syncViewport);
+    window.visualViewport?.addEventListener("scroll", syncViewport);
+    window.addEventListener("orientationchange", syncViewport);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", syncViewport);
+      window.visualViewport?.removeEventListener("scroll", syncViewport);
+      window.removeEventListener("orientationchange", syncViewport);
+    };
+  }, []);
+
+  useEffect(() => {
     const slot = slotRef.current;
     if (!slot) return;
     const fit = () => {
@@ -476,19 +497,13 @@ export function StoryReader() {
               <PageArt page={page} live singing={singing} videoRef={videoRef} priority />
             </div>
 
-            {showCover && !landscape ? (
-              <div className="cover-cta">
-                <button type="button" className="btn btn-gold btn-xl" onClick={startReading}>
-                  Start
-                </button>
-              </div>
-            ) : null}
           </div>
         </div>
       </div>
 
-      {showCover && landscape ? (
-        <div className="landscape-cta">
+      {showCover ? (
+        <div className="cover-cta">
+          <p className="cover-credit">{AUTHOR_CREDIT}</p>
           <button type="button" className="btn btn-gold btn-xl" onClick={startReading}>
             Start
           </button>

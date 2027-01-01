@@ -37,9 +37,12 @@ body,
 }
 
 body {
+  /* Avoid iOS Safari rubber-banding; --app-height tracks visualViewport. */
   position: fixed;
   inset: 0;
   width: 100%;
+  height: var(--app-height, 100svh);
+  max-height: var(--app-height, 100svh);
   overflow: hidden;
 }
 
@@ -119,13 +122,14 @@ button:disabled {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: 100%;
+  max-height: 100%;
   overflow: hidden;
   background: var(--color-night-deep);
   color: var(--color-cream);
   user-select: none;
   -webkit-user-select: none;
+  padding-top: env(safe-area-inset-top);
 }
 
 .stage-wrap {
@@ -135,12 +139,8 @@ button:disabled {
   touch-action: pan-y;
 }
 
-.stage-wrap.cover {
-  padding-top: env(safe-area-inset-top);
-}
-
 .stage-wrap.reading {
-  padding-top: max(0.35rem, env(safe-area-inset-top));
+  padding-top: 0.35rem;
   padding-bottom: 0.25rem;
 }
 
@@ -218,23 +218,23 @@ button:disabled {
 }
 
 .cover-cta {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6rem;
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  padding: 0 1.5rem;
-}
-
-.landscape-cta {
   position: relative;
   z-index: 20;
   display: flex;
-  justify-content: center;
-  background: rgb(6 18 33 / 0.9);
-  padding: 0.5rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(to top, var(--color-night-deep), rgb(6 18 33 / 0.92), transparent);
+  padding: 0.75rem 1rem max(0.85rem, env(safe-area-inset-bottom));
+}
+
+.cover-credit {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgb(246 231 163 / 0.92);
 }
 
 .controls {
@@ -306,11 +306,17 @@ button:disabled {
   align-items: center;
 }
 
-.art,
+.art {
+  position: absolute;
+  inset: 0;
+}
+
+.art img,
 .art video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .art video {
