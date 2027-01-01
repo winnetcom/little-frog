@@ -287,10 +287,12 @@ export function StoryReader() {
     const root = document.documentElement;
     const syncViewport = () => {
       const vv = window.visualViewport;
-      const height = vv?.height ?? window.innerHeight;
-      root.style.setProperty("--app-height", `${Math.round(height)}px`);
+      const raw = vv?.height ?? window.innerHeight;
+      // Ignore transient 0-height readings in iOS standalone / rotate.
+      const height = Math.max(Math.round(raw || window.innerHeight), 100);
+      root.style.setProperty("--app-height", `${height}px`);
       if (document.body) {
-        document.body.style.height = `${Math.round(height)}px`;
+        document.body.style.height = `${height}px`;
       }
     };
     syncViewport();

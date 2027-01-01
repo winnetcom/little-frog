@@ -2,21 +2,30 @@
   "name": "The Little Frog That Yearned to Sing",
   "short_name": "Little Frog",
   "description": "A read-aloud picture book by Audrey Hunt.",
-  "start_url": "./",
+  "id": "/little-frog/",
+  "start_url": "/little-frog/",
+  "scope": "/little-frog/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#061221",
   "theme_color": "#0a1e3a",
   "icons": [
     {
-      "src": "apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/little-frog/icons/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/little-frog/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/little-frog/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
