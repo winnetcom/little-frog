@@ -3,7 +3,7 @@ import { AUTHOR_CREDIT, PAGES, type StoryPage } from "./book";
 
 const STORY_START = 0;
 const FADE_MS = 1000;
-const AUTO_NEXT_MS = 7000;
+const AUTO_NEXT_MS = 2000;
 const CLIP_HOLD = 0.04;
 const SWIPE_MIN_PX = 48;
 
@@ -405,8 +405,11 @@ export function StoryReader() {
         ref={audioRef}
         preload="auto"
         onPlay={() => setPlaying(true)}
-        onPause={() => {
+        onPause={(event) => {
           setPlaying(false);
+          // Cancel a pending auto-advance on user pause, but not when
+          // the track naturally ends (browsers also fire pause then).
+          if (!event.currentTarget.ended) clearAutoTimer();
           const clip = videoRef.current;
           if (clip && !clip.paused) clip.pause();
         }}
